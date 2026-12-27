@@ -1,17 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
-title: "Arctic sea-ice density parameterization"
-version: 1.0.0
-date-released: 2026-08-08
-doi: 10.5281/zenodo.21849713
-license: MIT
-repository-code: "https://github.com/esalganik/ice-density-parameterization"
-
+title: Arctic sea-ice density parameterization
+message: "If you use this software, please cite the archived Zenodo release."
+type: software
 authors:
   - family-names: Salganik
     given-names: Evgenii
-    orcid: "https://orcid.org/0000-0001-8383-7815"
-
   - family-names: Landy
     given-names: Jack C.
-    orcid: "https://orcid.org/0000-0002-7372-1007"
+doi: 10.5281/zenodo.21849713

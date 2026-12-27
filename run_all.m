@@ -1,218 +1,89 @@
-%
-% RUN_ALL
-%
-% Main repository workflow script.
-%
-% Executes the complete processing, analysis, statistics, and figure
-% reproduction workflow for the Arctic sea-ice density parameterization
-% repository.
-%
-% Workflow switches below allow expensive steps, such as raw-data
-% processing or SnowModel-LG matchup generation, to be skipped when
-% processed outputs already exist.
-%
-clear; clc
-
-%% Workflow switches
-
-doProcessing = true;      % Reprocess raw observational datasets
-doMerge = true;           % Merge processed datasets
-doSnowMatchups = true;    % Add ERA5/MERRA2 SnowModel-LG snow products
-doStatistics = true;      % Generate manuscript statistics
-doFigures = true;         % Reproduce manuscript figures
-doSupportingInfo = true;  % Generate Supporting Information figures and tables
-
-nBootstrap = 100;  % Use a smaller value; 1000 for final results
-
-%% Repository setup
-
-repoRoot = fileparts(mfilename('fullpath'));
-
-addpath(genpath(fullfile(repoRoot, 'scripts')))
-addpath(genpath(fullfile(repoRoot, 'external')))
-
-%% Process observational datasets
-
-if doProcessing
-
-    CONTRASTS_processing(repoRoot)
-    GoNorth_processing(repoRoot)
-    MOSAIC_FYI_processing(repoRoot)
-    MOSAiC_leg5_processing(repoRoot)
-    MOSAiC_SYI_processing(repoRoot)
-    Nansen_Legacy_processing(repoRoot)
-    SUDARCO_processing(repoRoot)
-    Svalbard_processing(repoRoot)
-
+function run_all(mode,nBootstrap,scope)
+% RUN_ALL  R1 production workflow (all outputs local; source data read-only).
+% run_all                     % cached R1 table, 100 bootstrap samples, all stages
+% run_all('cached',100,'core') % no satellite diagnostics or ridge/raw SI
+% run_all('rebuild',1000)      % full raw processing, model matchups and all stages
+% run_all('reuse',1000)        % validate and reuse existing R1 final table
+if nargin<1 || isempty(mode), mode='cached'; end
+if nargin<2 || isempty(nBootstrap), nBootstrap=100; end
+if nargin<3 || isempty(scope), scope='all'; end
+mode=validatestring(mode,{'cached','rebuild','reuse'});
+scope=validatestring(scope,{'all','core'});
+validateattributes(nBootstrap,{'numeric'},{'scalar','integer','positive'});
+% Locate internal helpers without requiring any manual MATLAB path setup.
+root=fileparts(mfilename('fullpath'));
+addpath(fullfile(root,'scripts','utils'),'-begin');
+paths=setup_repo(); root=paths.root;
+preflight(mode,scope);
+oldRng=rng; cleanup=onCleanup(@()rng(oldRng));
+% Cached mode uses the bundled integrated R1 input table.
+% Rebuild never falls back to cached data.
+finalFile=fullfile(root,'data','final','snow_model_matchups_with_models.mat');
+switch mode
+    case 'cached'
+        copyfile(fullfile(root,'data','cached','snow_model_matchups_with_models.mat'),finalFile,'f');
+    case 'rebuild'
+        CONTRASTS_processing(root);
+        GoNorth_processing(root);
+        MOSAIC_FYI_processing(root);
+        MOSAiC_leg5_processing(root);
+        MOSAiC_SYI_processing(root);
+        Nansen_Legacy_processing(root);
+        SUDARCO_processing(root);
+        Svalbard_processing(root);
+        CIRFA22_processing(root);
+        merge_processed_summaries(root);
+        add_SMLG_model_snow(root);
+    case 'reuse'
+        assert(isfile(finalFile),'No R1 final table. Use cached or rebuild.');
 end
-
-%% Process Supporting Information datasets
-
-if doSupportingInfo
-
-    Ridges_processing(repoRoot)
-
+validate_integrated_data(root);
+% Main manuscript and core-based SI.
+logFile=fullfile(root,'results','manuscript_statistics.txt');
+if isfile(logFile), delete(logFile); end
+diary(logFile);
+try
+    manuscript_statistics(root);
+catch ME
+    diary off; rethrow(ME);
 end
+diary off;
+run_production_fits(root,nBootstrap);
+empirical_density_uncertainty(root);
+make_figureS4_density_formulations(root);
+make_figureS6_snow_model_evaluation(root);
+% Production-held-out analyses required for supplementary figures.
+% Intermediate files live in data/processed/ and results/, never revision/.
+production_cross_validation;
+make_figureS10_functional_forms;
+make_figureS11_temperature_thickness_diagnostics;
+production_snow_model_validation;
 
-%% Merge processed datasets
 
-if doMerge
-
-    merge_processed_summaries(repoRoot)
-
+if strcmp(scope,'all')
+    % Original SI source data and precomputed satellite climatologies.
+    Ridges_processing(root);
+    make_figureS1_mosaic_coring_density_figure(root);
+    make_figureS2_ridge_density_figure(root);
+    make_figure3(root);
+    make_figureS5(root);
+    % Production satellite analysis and SI figures, in dependency order.
+    production_predictor_coverage;
+    production_satellite_core_matchups;
+    production_satellite_predictor_coverage;
+    production_joint_scale_transfer;
+    production_snow_threshold_robustness;
+    make_figureS7_predictor_coverage;
+    make_figureS8_satellite_density_comparison;
+    make_figureS9_snow_threshold_sensitivity;
+    make_figureS12_density_transition;
+    % Check all main and supplementary figure outputs exist.
+    required=[{'Fig1.png','Fig2.png','Fig3.png'}, ...
+        arrayfun(@(k)sprintf('FigS%d.png',k),1:12,'UniformOutput',false)];
+    for k=1:numel(required)
+        assert(isfile(fullfile(root,'figures',required{k})), ...
+            'Missing publication figure: %s',required{k});
+    end
 end
-
-%% Add external snow products
-
-if doSnowMatchups
-
-    finalDir = fullfile(repoRoot, 'data', 'final');
-
-    modelFile = fullfile(finalDir, ...
-        'snow_model_matchups_with_models.mat');
-
-    era5File = fullfile(repoRoot, 'data', 'model', 'ERA5', ...
-        'SM_snod_ERA5_01Aug1980-31Jul2021_v01.nc');
-
-    merraFiles = { ...
-        fullfile(repoRoot, 'data', 'model', 'MERRA2', ...
-        'SM_snod_MERRA2_ease_01Aug1980-31Jul2018.nc')
-        fullfile(repoRoot, 'data', 'model', 'MERRA2', ...
-        'SM_snod_MERRA2_ease_01Aug2018-31Jul2021.nc')
-        fullfile(repoRoot, 'data', 'model', 'MERRA2', ...
-        'SM_snod_MERRA2_ease_01Aug2021-31Jul2022.nc')
-        fullfile(repoRoot, 'data', 'model', 'MERRA2', ...
-        'SM_snod_MERRA2_ease_01Aug2022-31Jul2023.nc')
-        };
-
-    requiredModelFiles = [{era5File}; merraFiles];
-
-    % Regenerate SnowModel-LG matchups only when all required NetCDF source
-    % files are available. Otherwise, reuse the processed matchup file if it
-    % already exists.
-    haveModelFiles = all(cellfun(@(f) exist(f,'file'), ...
-        requiredModelFiles));
-
-    if haveModelFiles
-
-        fprintf('SM-LG source files found. Regenerating snow matchups.\n')
-        add_SMLG_model_snow(repoRoot)
-
-    elseif exist(modelFile,'file')
-
-        fprintf(['SM-LG source files missing. Using existing ' ...
-            'processed matchup file:\n%s\n'], modelFile)
-
-    else
-
-        error(['SM-LG source files are missing and no processed ' ...
-            'matchup file was found.\n' ...
-            'Provide the NetCDF files in data/model/ or provide:\n%s'], ...
-            modelFile)
-
-    end
-
+fprintf('\nR1 workflow complete: %s (%s, %s; %d bootstrap samples).\n',root,mode,scope,nBootstrap);
 end
-
-%% Generate manuscript statistics
-
-if doStatistics
-
-    resultsDir = fullfile(repoRoot, 'results');
-
-    if ~exist(resultsDir, 'dir')
-        mkdir(resultsDir)
-    end
-
-    statisticsFile = fullfile(resultsDir, 'manuscript_statistics.txt');
-
-    if exist(statisticsFile,'file')
-        delete(statisticsFile)
-    end
-
-    diary(statisticsFile)
-
-    try
-        manuscript_statistics(repoRoot)
-    catch ME
-        diary off
-        rethrow(ME)
-    end
-
-    diary off
-
-end
-
-%% Check CryoSat-2 input files
-
-% Figures 3 and S5 both require the February and July CryoSat-2 files.
-if doFigures || doSupportingInfo
-
-    cs2Dir = fullfile(repoRoot, 'data', 'cs2');
-
-    febFile = fullfile(cs2Dir, ...
-        'uit_sit_v2northpolarstereo_80km_feb_2011-2023_v3p0.nc');
-
-    julFile = fullfile(cs2Dir, ...
-        'uit_sit_v2northpolarstereo_80km_jul_2011-2023_v3p0.nc');
-
-    missingFiles = {};
-
-    if ~isfile(febFile)
-        missingFiles{end+1} = febFile;
-    end
-
-    if ~isfile(julFile)
-        missingFiles{end+1} = julFile;
-    end
-
-    if ~isempty(missingFiles)
-        error('run_all:MissingCS2Files', ...
-            'Required CryoSat-2 input file(s) are missing:\n%s', ...
-            strjoin(missingFiles,newline))
-    end
-
-end
-
-%% Generate manuscript figures
-
-if doFigures
-
-    mapFile = fullfile(repoRoot, ...
-        'figures', 'Map_density_lab.png');
-
-    if exist(mapFile,'file')
-        fprintf('Using existing density map:\n%s\n', mapFile)
-    else
-        plot_density_map(repoRoot)
-    end
-
-    analyze_density_model(repoRoot,nBootstrap)
-    analyze_snow_dependence(repoRoot,nBootstrap)
-    make_figure3(repoRoot)
-
-end
-
-%% Generate Supporting Information figures and tables
-
-if doSupportingInfo
-
-    make_cross_validation_table(repoRoot)
-    empirical_density_uncertainty(repoRoot)
-    make_figureS1_mosaic_coring_density_figure(repoRoot)
-    make_figureS2_ridge_density_figure(repoRoot)
-    make_figureS3_snow_dependence_merra(repoRoot,nBootstrap)
-    make_figureS4_density_formulations(repoRoot)
-    make_figureS5(repoRoot)
-    make_figureS6_snow_model_evaluation(repoRoot)
-
-end
-
-%% Workflow complete
-
-fprintf('\n')
-fprintf('========================================\n')
-fprintf('Workflow completed successfully.\n')
-fprintf('Repository: %s\n', repoRoot)
-fprintf('Finished at: %s\n', datestr(now))
-fprintf('========================================\n')
