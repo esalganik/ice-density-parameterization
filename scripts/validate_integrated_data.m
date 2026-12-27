@@ -1,0 +1,29 @@
+function validate_integrated_data(repoRoot)
+% Check the population and preserve the original published cohort definition.
+f=fullfile(repoRoot,'data','final','snow_model_matchups_with_models.mat');
+S=load(f,'D'); D=S.D;
+assert(istable(D),'Expected MATLAB table D.');
+assert(height(D)==127,'Expected 127 merged R1 rows.');
+req=["dataset","core","date","lat","lon","ice_age","temperature_C", ...
+    "ice_thickness_m","density_lab_kgm3","hs","hs_smlg","hs_merra", ...
+    "rhos_smlg","rhos_merra","rhos_param", ...
+    "density_insitu_connected_kgm3","density_insitu_disconnected_kgm3"];
+assert(all(ismember(req,string(D.Properties.VariableNames))),'Missing required D columns.');
+cirfa=strcmpi(string(D.dataset),"CIRFA22");
+assert(nnz(cirfa)==9 && numel(unique(string(D.core(cirfa))))==9, ...
+    'Expected nine unique CIRFA22 observations.');
+assert(all(cirfa(end-8:end)),'CIRFA22 should be appended after original rows.');
+assert(all(~isnat(D.date(cirfa)) & isfinite(D.lat(cirfa)) & isfinite(D.lon(cirfa))));
+assert(all(isfinite(D.hs(cirfa)) & isfinite(D.hs_smlg(cirfa)) & isfinite(D.hs_merra(cirfa))));
+assert(all(isnan(D.density_insitu_connected_kgm3(cirfa)) & ...
+    isnan(D.density_insitu_disconnected_kgm3(cirfa))));
+valid=~isnat(D.date)&isfinite(D.temperature_C)&D.temperature_C<0 & ...
+    isfinite(D.density_lab_kgm3)&isfinite(D.ice_thickness_m)&D.ice_thickness_m>0;
+pack=~contains(lower(string(D.dataset)),"svalbard");
+snow=pack & isfinite(D.ice_thickness_m) & isfinite(D.density_lab_kgm3) & ...
+    isfinite(D.hs) & isfinite(D.hs_smlg) & isfinite(D.hs_merra);
+fprintf('Validated dataset: %d rows, %d CIRFA22, %d temperature-fit, %d common snow-fit rows.\n', ...
+    height(D),nnz(cirfa),nnz(valid),nnz(snow));
+assert(nnz(valid)==126 && nnz(snow)==107, ...
+    'Unexpected R1 calibration population (126 temperature / 107 snow).');
+end
