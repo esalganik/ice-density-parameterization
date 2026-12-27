@@ -1,0 +1,10 @@
+Freeboard_interval,Freeboard_midpoint,Snow_regime,Snow_reference,N,Density,Density_p025,Density_p975,RMSE_residual,Bias_residual,Note
+m,m,"-",m,-,kg m^-3,kg m^-3,kg m^-3,kg m^-3,kg m^-3,-
+0.00-0.10,0.05,"h_s < h_{s,crit}",0.00,10,871.3,849.8,897.9,16.8,3.5,
+0.00-0.10,0.05,"h_s >= h_{s,crit}",0.08,43,911.0,891.6,919.0,6.7,-2.1,
+0.10-0.20,0.15,"h_s < h_{s,crit}",0.00,23,883.8,858.9,902.2,10.5,-0.8,
+0.10-0.20,0.15,"h_s >= h_{s,crit}",0.08,13,911.0,906.7,915.8,2.7,0.2,
+0.20-0.30,0.25,"h_s < h_{s,crit}",0.00,14,896.3,869.4,906.5,10.6,-1.9,
+0.20-0.30,0.25,"h_s >= h_{s,crit}",0.08,2,910.0,888.0,928.4,0.9,-0.1,pooled residual percentiles used
+0.30-0.35,0.33,"h_s < h_{s,crit}",0.00,1,900.0,878.0,918.4,3.5,3.5,pooled residual percentiles used
+0.30-0.35,0.33,"h_s >= h_{s,crit}",0.08,0,908.5,886.5,926.9,N/A,N/A,pooled residual percentiles used

@@ -1,0 +1,8 @@
+Campaign,N,MeanIceThickness_m,RMSE_kgm3,Bias_kgm3
+CIRFA22,9,1.49,4.3,-2.5
+CONTRASTS,14,1.26,9.2,-0.7
+GoNorth,2,0.71,6.5,5.6
+MOSAiC,46,1.48,7.5,2.2
+Nansen Legacy,27,0.69,6.9,-0.3
+SUDARCO,8,1.61,7.4,-1.1
+Svalbard,19,0.41,8.9,-4.8

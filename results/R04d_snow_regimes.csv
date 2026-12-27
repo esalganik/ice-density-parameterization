@@ -1,0 +1,10 @@
+Domain,SnowRegime,NCores,NCold,NWarmer,NObservedLowDensity
+Hybrid full,Snow <=1 cm,11,0,11,5
+Hybrid full,Snow >1 to <9 cm,33,5,28,12
+Hybrid full,Snow >=9 cm,63,58,5,1
+Hybrid matched,Snow <=1 cm,7,0,7,2
+Hybrid matched,Snow >1 to <9 cm,16,5,11,6
+Hybrid matched,Snow >=9 cm,62,58,4,1
+Satellite matched,Snow <=1 cm,0,0,0,0
+Satellite matched,Snow >1 to <9 cm,31,13,18,8
+Satellite matched,Snow >=9 cm,54,50,4,1

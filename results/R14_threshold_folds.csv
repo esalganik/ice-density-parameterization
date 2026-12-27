@@ -1,0 +1,179 @@
+Cohort,Weighting,HeldOut,NTrain,NTest,Selected_cm,TiedMin_cm,TiedMax_cm,TrainingRMSE
+Local full,Core,CIRFA22,98,9,5.1,5.1,5.1,9.08921390587289
+Local full,Core,CONTRASTS,93,14,4.6,4.6,4.6,8.53080448925549
+Local full,Core,GoNorth,105,2,4.9,4.9,4.9,8.79376062583813
+Local full,Core,MOSAiC,61,46,4.6,4.6,4.6,8.94359001361509
+Local full,Core,N-ICE2015,106,1,4.6,4.6,4.6,8.81262971522399
+Local full,Core,Nansen Legacy,80,27,3.3,3.3,3.3,8.46296191892911
+Local full,Core,SUDARCO,99,8,4.6,4.6,4.6,8.90474693290843
+Local full,Campaign,CIRFA22,98,9,3.5,3.5,3.5,8.87555376260144
+Local full,Campaign,CONTRASTS,93,14,3.5,3.5,3.5,7.91810086588591
+Local full,Campaign,GoNorth,105,2,4.4,4.4,4.4,8.51314131958883
+Local full,Campaign,MOSAiC,61,46,3.5,3.5,3.5,8.28571366705246
+Local full,Campaign,N-ICE2015,106,1,3.5,3.5,3.5,8.21725614012096
+Local full,Campaign,Nansen Legacy,80,27,3.3,3.3,3.3,7.93814599274211
+Local full,Campaign,SUDARCO,99,8,3.5,3.5,3.5,8.45223436307083
+Local full,Season,CIRFA22,98,9,5.1,5.1,5.1,8.85158930034581
+Local full,Season,CONTRASTS,93,14,4.8,4.8,4.8,8.83853590750194
+Local full,Season,GoNorth,105,2,5.3,5.3,5.3,8.92514946462965
+Local full,Season,MOSAiC,61,46,4.9,4.9,4.9,10.4105172029475
+Local full,Season,N-ICE2015,106,1,4.8,4.8,4.8,8.79236900480622
+Local full,Season,Nansen Legacy,80,27,3.3,3.3,3.3,7.71974973134582
+Local full,Season,SUDARCO,99,8,4.8,4.8,4.8,9.06992007378573
+Local full,Thermal,CIRFA22,98,9,5.4,5.4,5.4,9.33733778623211
+Local full,Thermal,CONTRASTS,93,14,5.6,5.6,5.6,9.54966195353027
+Local full,Thermal,GoNorth,105,2,5.4,5.4,5.4,9.21841627164812
+Local full,Thermal,MOSAiC,61,46,4.8,4.8,4.8,9.28164589220255
+Local full,Thermal,N-ICE2015,106,1,5.2,5.2,5.2,9.27982439333774
+Local full,Thermal,Nansen Legacy,80,27,3.3,3.3,3.3,8.57524770704818
+Local full,Thermal,SUDARCO,99,8,5.1,5.1,5.1,9.66242562563421
+Local full,Snow class,CIRFA22,98,9,4.9,4.9,4.9,9.27165723833405
+Local full,Snow class,CONTRASTS,93,14,4.6,4.6,4.6,9.2140524433695
+Local full,Snow class,GoNorth,105,2,4.9,4.9,4.9,9.19979183955494
+Local full,Snow class,MOSAiC,61,46,4.6,4.6,4.6,8.91545158002896
+Local full,Snow class,N-ICE2015,106,1,4.6,4.6,4.6,9.12249875050453
+Local full,Snow class,Nansen Legacy,80,27,3.3,3.3,3.3,7.2351954396617
+Local full,Snow class,SUDARCO,99,8,4.6,4.6,4.6,9.25977183705644
+Hybrid full,Core,CIRFA22,98,9,9.2,9.2,9.2,9.71436199513104
+Hybrid full,Core,CONTRASTS,93,14,8.4,8.4,8.4,8.89469107158987
+Hybrid full,Core,GoNorth,105,2,9.2,9.2,9.2,9.39118330315897
+Hybrid full,Core,MOSAiC,61,46,9,9,9,10.0919696921071
+Hybrid full,Core,N-ICE2015,106,1,9.2,9.2,9.2,9.36273439265097
+Hybrid full,Core,Nansen Legacy,80,27,15.9,15.9,15.9,8.35939745972582
+Hybrid full,Core,SUDARCO,99,8,9.1,9.1,9.1,9.35808023392199
+Hybrid full,Campaign,CIRFA22,98,9,10.4,10.4,10.4,9.57092826722917
+Hybrid full,Campaign,CONTRASTS,93,14,8.5,8.5,8.5,8.43442823671731
+Hybrid full,Campaign,GoNorth,105,2,10.4,10.4,10.4,9.19241207907575
+Hybrid full,Campaign,MOSAiC,61,46,10.3,10.3,10.3,9.09227527138298
+Hybrid full,Campaign,N-ICE2015,106,1,10.4,10.4,10.4,8.96384469834084
+Hybrid full,Campaign,Nansen Legacy,80,27,16.6,16.6,16.6,8.17739446983333
+Hybrid full,Campaign,SUDARCO,99,8,10,10,10,8.92986802612147
+Hybrid full,Season,CIRFA22,98,9,9.3,9.3,9.3,9.13820801109747
+Hybrid full,Season,CONTRASTS,93,14,9.2,9.2,9.2,8.82140036215524
+Hybrid full,Season,GoNorth,105,2,10.2,10.2,10.2,8.88266291915377
+Hybrid full,Season,MOSAiC,61,46,11,11,11,9.89147335845091
+Hybrid full,Season,N-ICE2015,106,1,10.1,10.1,10.1,8.81777053529202
+Hybrid full,Season,Nansen Legacy,80,27,14.7,14.7,14.7,7.46226034612157
+Hybrid full,Season,SUDARCO,99,8,10.3,10.3,10.3,9.03669401272396
+Hybrid full,Thermal,CIRFA22,98,9,9.9,9.9,9.9,9.7943462322496
+Hybrid full,Thermal,CONTRASTS,93,14,9.8,9.8,9.8,9.25043511579559
+Hybrid full,Thermal,GoNorth,105,2,10.2,10.2,10.2,9.55035276925696
+Hybrid full,Thermal,MOSAiC,61,46,9.3,9.3,9.3,10.1542909472928
+Hybrid full,Thermal,N-ICE2015,106,1,10.2,10.2,10.2,9.53179439559476
+Hybrid full,Thermal,Nansen Legacy,80,27,16,16,16,8.46191029126661
+Hybrid full,Thermal,SUDARCO,99,8,10.4,10.4,10.4,9.61666625113402
+Hybrid full,Snow class,CIRFA22,98,9,9.1,9.1,9.1,10.3821480769618
+Hybrid full,Snow class,CONTRASTS,93,14,8.3,8.3,8.3,10.6500605828625
+Hybrid full,Snow class,GoNorth,105,2,9.1,9.1,9.1,10.2812956423077
+Hybrid full,Snow class,MOSAiC,61,46,8.8,8.8,8.8,10.2664646738822
+Hybrid full,Snow class,N-ICE2015,106,1,9.1,9.1,9.1,10.2800355837096
+Hybrid full,Snow class,Nansen Legacy,80,27,15.2,15.2,15.2,8.75952444874475
+Hybrid full,Snow class,SUDARCO,99,8,9.1,9.1,9.1,10.4752663003998
+Local matched,Core,CIRFA22,76,9,5.1,5.1,5.1,8.88365101569969
+Local matched,Core,GoNorth,83,2,4.9,4.9,4.9,8.51744051180212
+Local matched,Core,MOSAiC,46,39,4.6,4.6,4.6,8.44500145574383
+Local matched,Core,N-ICE2015,84,1,4.6,4.6,4.6,8.54534751512502
+Local matched,Core,Nansen Legacy,58,27,3.3,3.3,3.3,7.91272223036623
+Local matched,Core,SUDARCO,78,7,4.6,4.6,4.6,8.62678805446899
+Local matched,Campaign,CIRFA22,76,9,3.5,3.5,3.5,8.52695152744865
+Local matched,Campaign,GoNorth,83,2,4.4,4.4,4.4,8.07134728485978
+Local matched,Campaign,MOSAiC,46,39,3.5,3.5,3.5,7.77459086692688
+Local matched,Campaign,N-ICE2015,84,1,3.5,3.5,3.5,7.69456399069442
+Local matched,Campaign,Nansen Legacy,58,27,3.3,3.3,3.3,7.33453140988365
+Local matched,Campaign,SUDARCO,78,7,3.5,3.5,3.5,7.98534994901072
+Local matched,Cell interval,CIRFA22,76,9,5.4,5.4,5.4,9.27359140597472
+Local matched,Cell interval,GoNorth,83,2,5.8,5.8,5.8,8.98431111464824
+Local matched,Cell interval,MOSAiC,46,39,5.4,5.4,5.4,9.16624755018175
+Local matched,Cell interval,N-ICE2015,84,1,5.3,5.3,5.3,9.10710918395151
+Local matched,Cell interval,Nansen Legacy,58,27,3.3,3.3,3.3,8.29954136116871
+Local matched,Cell interval,SUDARCO,78,7,5.1,5.1,5.1,9.30722457118557
+Local matched,Season,CIRFA22,76,9,5.3,5.3,5.3,9.27923588081119
+Local matched,Season,GoNorth,83,2,5.7,5.7,5.7,9.37163030926984
+Local matched,Season,MOSAiC,46,39,5.1,5.1,5.1,9.96378973991391
+Local matched,Season,N-ICE2015,84,1,5.2,5.2,5.2,9.23678030808008
+Local matched,Season,Nansen Legacy,58,27,3.3,3.3,3.3,7.97864738205166
+Local matched,Season,SUDARCO,78,7,5,5,5,9.82432080244125
+Local matched,Thermal,CIRFA22,76,9,6.5,6.5,6.5,10.1599703293811
+Local matched,Thermal,GoNorth,83,2,6.5,6.5,6.5,10.0415014571763
+Local matched,Thermal,MOSAiC,46,39,6.5,6.5,6.5,9.90090273640812
+Local matched,Thermal,N-ICE2015,84,1,6.3,6.3,6.3,10.1446878297538
+Local matched,Thermal,Nansen Legacy,58,27,3.3,3.3,3.3,9.21001273963073
+Local matched,Thermal,SUDARCO,78,7,6.1,6.1,6.1,11.0855711274522
+Local matched,Snow class,CIRFA22,76,9,4.9,4.9,4.9,9.75520865211142
+Local matched,Snow class,GoNorth,83,2,4.9,4.9,4.9,9.68693128871156
+Local matched,Snow class,MOSAiC,46,39,4.6,4.6,4.6,8.54239871204727
+Local matched,Snow class,N-ICE2015,84,1,4.6,4.6,4.6,9.61355560414741
+Local matched,Snow class,Nansen Legacy,58,27,3.3,3.3,3.3,7.98999381990467
+Local matched,Snow class,SUDARCO,78,7,4.6,4.6,4.6,9.95613257168419
+Hybrid matched,Core,CIRFA22,76,9,7.9,7.9,7.9,9.52351556694992
+Hybrid matched,Core,GoNorth,83,2,7.9,7.9,7.9,9.12117704603218
+Hybrid matched,Core,MOSAiC,46,39,7.4,7.4,7.4,9.25104712819217
+Hybrid matched,Core,N-ICE2015,84,1,7.9,7.9,7.9,9.0874701601504
+Hybrid matched,Core,Nansen Legacy,58,27,13.7,13.7,13.7,8.13836445363047
+Hybrid matched,Core,SUDARCO,78,7,7.8,7.8,7.8,9.0789058984176
+Hybrid matched,Campaign,CIRFA22,76,9,8.4,8.4,8.4,9.0827426925942
+Hybrid matched,Campaign,GoNorth,83,2,8.4,8.4,8.4,8.60078723966493
+Hybrid matched,Campaign,MOSAiC,46,39,8.2,8.2,8.2,8.34253357915571
+Hybrid matched,Campaign,N-ICE2015,84,1,8.4,8.4,8.4,8.30624027315041
+Hybrid matched,Campaign,Nansen Legacy,58,27,13.7,13.7,13.7,7.73277688085985
+Hybrid matched,Campaign,SUDARCO,78,7,7.3,7.3,7.3,8.28119075682585
+Hybrid matched,Cell interval,CIRFA22,76,9,9,9,9,9.30125733094395
+Hybrid matched,Cell interval,GoNorth,83,2,9,9,9,9.14941023638489
+Hybrid matched,Cell interval,MOSAiC,46,39,9,9,9,9.09691856276575
+Hybrid matched,Cell interval,N-ICE2015,84,1,9,9,9,9.09935020793733
+Hybrid matched,Cell interval,Nansen Legacy,58,27,12.6,12.6,12.6,8.58417722033953
+Hybrid matched,Cell interval,SUDARCO,78,7,8.8,8.8,8.8,9.12301705712677
+Hybrid matched,Season,CIRFA22,76,9,9,9,9,9.44686106109446
+Hybrid matched,Season,GoNorth,83,2,9.8,9.8,9.8,9.27511981413715
+Hybrid matched,Season,MOSAiC,46,39,10.7,10.7,10.7,9.44259490141461
+Hybrid matched,Season,N-ICE2015,84,1,9.3,9.3,9.3,9.16844338056737
+Hybrid matched,Season,Nansen Legacy,58,27,13.7,13.7,13.7,8.18624151695217
+Hybrid matched,Season,SUDARCO,78,7,9.3,9.3,9.3,9.71995902870764
+Hybrid matched,Thermal,CIRFA22,76,9,9.8,9.8,9.8,10.136581281364
+Hybrid matched,Thermal,GoNorth,83,2,10,10,10,9.90385315138098
+Hybrid matched,Thermal,MOSAiC,46,39,9.9,9.9,9.9,9.26091811745834
+Hybrid matched,Thermal,N-ICE2015,84,1,10,10,10,9.88644621369378
+Hybrid matched,Thermal,Nansen Legacy,58,27,13.7,13.7,13.7,9.52348782622814
+Hybrid matched,Thermal,SUDARCO,78,7,10.4,10.4,10.4,10.240754795508
+Hybrid matched,Snow class,CIRFA22,76,9,7.2,7.2,7.2,11.4943370222339
+Hybrid matched,Snow class,GoNorth,83,2,7.2,7.2,7.2,11.4123973361267
+Hybrid matched,Snow class,MOSAiC,46,39,7.1,7.1,7.1,10.1591411140566
+Hybrid matched,Snow class,N-ICE2015,84,1,7.2,7.2,7.2,11.4112621771403
+Hybrid matched,Snow class,Nansen Legacy,58,27,10,10,10,9.50407329952372
+Hybrid matched,Snow class,SUDARCO,78,7,7.1,7.1,7.1,11.916802029675
+Satellite matched,Core,CIRFA22,76,9,7.7,7.7,7.7,9.7094227625621
+Satellite matched,Core,GoNorth,83,2,7.7,7.7,7.7,9.29891717511781
+Satellite matched,Core,MOSAiC,46,39,7.8,7.8,7.8,9.16422216906987
+Satellite matched,Core,N-ICE2015,84,1,7.7,7.7,7.7,9.25770582083248
+Satellite matched,Core,Nansen Legacy,58,27,8.7,8.7,8.7,8.43599375514594
+Satellite matched,Core,SUDARCO,78,7,6.8,6.8,6.8,9.35886658330665
+Satellite matched,Campaign,CIRFA22,76,9,8.7,8.7,8.7,9.0045745698633
+Satellite matched,Campaign,GoNorth,83,2,8.7,8.7,8.7,8.51819755032357
+Satellite matched,Campaign,MOSAiC,46,39,8.8,8.8,8.8,8.13302968892249
+Satellite matched,Campaign,N-ICE2015,84,1,8.7,8.7,8.7,8.10543003601178
+Satellite matched,Campaign,Nansen Legacy,58,27,8.9,8.9,8.9,7.71892354716016
+Satellite matched,Campaign,SUDARCO,78,7,6.8,6.8,6.8,8.52175170449991
+Satellite matched,Cell interval,CIRFA22,76,9,8.3,8.3,8.3,10.2726216962129
+Satellite matched,Cell interval,GoNorth,83,2,8.3,8.3,8.3,10.118574593877
+Satellite matched,Cell interval,MOSAiC,46,39,8.3,8.3,8.3,10.0320524296715
+Satellite matched,Cell interval,N-ICE2015,84,1,8.3,8.3,8.3,10.048847627626
+Satellite matched,Cell interval,Nansen Legacy,58,27,8.9,8.9,8.9,9.00389660081514
+Satellite matched,Cell interval,SUDARCO,78,7,7.9,7.9,7.9,10.347950968589
+Satellite matched,Season,CIRFA22,76,9,8.6,8.6,8.6,9.65163359934503
+Satellite matched,Season,GoNorth,83,2,8.8,8.8,8.8,9.52518388912969
+Satellite matched,Season,MOSAiC,46,39,9.2,9.2,9.2,9.01851145830298
+Satellite matched,Season,N-ICE2015,84,1,8.8,8.8,8.8,9.37974072927419
+Satellite matched,Season,Nansen Legacy,58,27,8.7,8.7,8.7,8.44173007152102
+Satellite matched,Season,SUDARCO,78,7,8.6,8.6,8.6,10.4322818936962
+Satellite matched,Thermal,CIRFA22,76,9,8.9,8.9,8.9,10.6875884173693
+Satellite matched,Thermal,GoNorth,83,2,8.9,8.9,8.9,10.5005812003553
+Satellite matched,Thermal,MOSAiC,46,39,9.2,9.2,9.2,9.47075508102812
+Satellite matched,Thermal,N-ICE2015,84,1,8.9,8.9,8.9,10.484865731369
+Satellite matched,Thermal,Nansen Legacy,58,27,8.7,8.7,8.7,9.96732780896778
+Satellite matched,Thermal,SUDARCO,78,7,8.9,8.9,8.9,11.4099447882949
+Satellite matched,Snow class,CIRFA22,76,9,8.7,8.7,8.7,10.7701939406257
+Satellite matched,Snow class,GoNorth,83,2,8,8,8,10.0064264383226
+Satellite matched,Snow class,MOSAiC,46,39,7.6,7.6,7.6,9.45710119861841
+Satellite matched,Snow class,N-ICE2015,84,1,8,8,8,10.0043771353591
+Satellite matched,Snow class,Nansen Legacy,58,27,8.5,8.5,8.5,9.69719063835893
+Satellite matched,Snow class,SUDARCO,78,7,6.9,6.9,6.9,10.231742459408

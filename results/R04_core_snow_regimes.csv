@@ -1,0 +1,4 @@
+SnowRegime,NCores,NCold,NWarm,MeanTemperature_C,MeanDensity_kgm3,NLowDensity
+Near-zero snow (<=1 cm),11,0,11,-0.661352864524651,885.317900342796,5
+Transition (>1 to <9 cm),33,5,28,-1.68118920868569,893.791603712036,12
+Snow-covered (>=9 cm),63,58,5,-5.83555335784016,909.138682481366,1
